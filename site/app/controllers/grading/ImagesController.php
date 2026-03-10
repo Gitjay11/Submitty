@@ -96,7 +96,13 @@ class ImagesController extends AbstractController {
         }
 
         if (isset($uploaded_files[1])) {
-            $users = $this->core->getQueries()->getListOfCourseUsers();
+            // Super-users can upload photos for any valid Submitty user across all courses.
+            // Regular instructors are restricted to students enrolled in the current course.
+            if ($this->core->getUser()->accessAdmin()) {
+                $users = $this->core->getQueries()->getListOfAllSubmittyUserIds();
+            } else {
+                $users = $this->core->getQueries()->getListOfCourseUsers();
+            }
             // For each item that was uploaded
             for ($j = 0; $j < $count_item; $j++) {
                 // Item was a zip file

@@ -394,6 +394,19 @@ ORDER BY {$orderBy}"
     }
 
     /**
+     * Gets an indexed array of all user_ids for every user registered in Submitty.
+     * Used for super-user photo uploads that should not be restricted to the current course.
+     *
+     * @return array An array of all valid user IDs on this Submitty instance
+     */
+    public function getListOfAllSubmittyUserIds(): array {
+        $this->submitty_db->query('SELECT user_id FROM users');
+        return array_map(function ($row) {
+            return $row['user_id'];
+        }, $this->submitty_db->rows());
+    }
+
+    /**
      * Update master and course database user's display_image_state to a new state
      *
      * @param string $user_id

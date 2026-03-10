@@ -12,6 +12,10 @@
         <p>
             Upload images by zipping up multiple course sections together,<br />
             zipping up each course section, or uploading the individual image(s).
+            {% if core.getUser().accessAdmin() %}
+            <br /><em>As a super-user, photos will be saved for any valid Submitty user,
+            even if they are not enrolled in the current course.</em>
+            {% endif %}
         </p>
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
         <div id="upload-boxes">
